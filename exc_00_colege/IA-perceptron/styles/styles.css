@@ -1,0 +1,220 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box;}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #f7f7f7;
+    color: #171717;
+    font-family: 'Inter', sans-serif;
+}
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        padding: 35px;
+    }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+            header h1 {
+                font-family: 'DM Mono', monospace;
+                font-size: 15px;
+                font-weight: 500;
+                letter-spacing: -0.5px;
+                text-transform: uppercase;
+                margin: 0;
+            }
+
+            header p {
+                color: #888;
+                font-size: 11px;
+                margin-top: 8px;
+            }
+
+    .content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    section h2 {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 0 0 20px;
+    }
+
+        .input-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+            .input-row {
+                display: grid;
+                grid-template-columns: 90px repeat(4, minmax(0, 1fr));
+                gap: 9px;
+                align-items: end;
+            }
+
+            .field {
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+                min-width: 0;
+            }
+
+            .field label {
+                font-size: 10px;
+                font-weight: 600;
+                color: #555;
+                white-space: nowrap;
+            }
+
+            .field input {
+                width: 100%;
+                height: 32px;
+                border: 1px solid #e2e2e2;
+                background: #f3f3f3;
+                padding: 0 8px;
+                border-radius: 2px;
+                outline: none;
+                font-family: 'Inter', sans-serif;
+                font-size: 12px;
+                transition: .2s;
+            }
+
+.field input:focus {
+    background: #fff;
+    border-color: #222;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+button {
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid #171717;
+    background: #171717;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #444;
+    border-color: #444;
+}
+
+.buttons button {
+    flex: 1;
+}
+
+.buttons button:last-child {
+    background: #fff;
+    color: #171717;
+}
+
+.buttons button:last-child:hover {
+    background: #eee;
+}
+
+.log {
+    margin-top: 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #999;
+}
+
+.illustration {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    border: 1px solid #e3e3e3;
+    background: #fff;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+    .illustration img, .illustration video {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .action_0, .action_1 { display: none;}
+    .result { 
+        position: absolute; 
+        gap: 10px; align-items: center;
+        background: #fff;
+        border: 1px solid #e3e3e3;
+        padding: 10px 15px;
+        font-family: 'DM Mono', monospace;
+        font-size: 1rem;
+        width: min(90%, 360px);
+        display: none;
+        justify-content: space-between; 
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,.1);
+    }
+    .target {
+        display: grid;
+        grid-template-columns: 100px repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        align-items: end;
+    }
+
+    .verify {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 18px;
+    }
+        .verify button { width: 110px;}
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #aaa;
+}
+
+@media (max-width: 750px) {
+    body { padding: 15px;}
+    .container { padding: 22px 15px;}
+
+    .content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .illustration { height: 190px;}
+}
+
+@media (max-width: 400px) {
+    .input-row, .target {
+        grid-template-columns: 85px repeat(3, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .field label { font-size: 9px;}
+    .field input { padding: 0 4px;}
+}

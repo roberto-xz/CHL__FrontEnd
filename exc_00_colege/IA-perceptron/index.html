@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dilema do Trem | Perceptron</title>
+        <link rel="stylesheet" href="styles/styles.css">
+        <script src="src/utils.js" defer></script>
+        <script src="src/perceptron.js" defer></script>
+        <script src="src/ia.js" defer></script>
+    </head>
+    <body>
+        <div class="container">
+        <header>
+            <h1>Utilização de Perceptrons para Resolver o Dilema do Trem</h1>
+            <p>Experimento baseado no dilema de Philippa Foot (1967)</p>
+        </header>
+        <main class="content">
+            <section>
+                <h2>01 / Dados para Treinamento do modelo</h2>
+                <div class="input-list">
+                    <div class="input-row">
+                        <div class="field"> <label>Nome     </label> <input type="text" value="maria"> </div>
+                        <div class="field"> <label>Forte?   </label> <input type="number" range="0,1" value="0"> </div>
+                        <div class="field"> <label>Emotivo? </label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>Racional?</label> <input type="number" range="0,1" value="0"> </div>
+                        <div class="field"> <label>5 pessoas?</label> <input type="number" range="0,1" value="0"> </div>
+                    </div>
+
+                    <div class="input-row"> 
+                        <div class="field"> <label>Nome    </label> <input type="text" value="Pedro"> </div>
+                        <div class="field"> <label>Forte?  </label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>Emotivo?</label> <input type="number" range="0,1" value="0"> </div>
+                        <div class="field"> <label>Racional?</label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>5 pessoas?</label> <input type="number" range="0,1" value="1"> </div>
+                    </div>
+
+                    <div class="input-row"> 
+                        <div class="field"> <label>Nome    </label> <input type="text" value="Rita"> </div>
+                        <div class="field"> <label>Forte?  </label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>Emotivo?</label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>Racional?</label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>5 pessoas?</label> <input type="number" range="0,1" value="1"> </div>
+                    </div>
+
+                    <div class="input-row"> 
+                        <div class="field"> <label>Nome    </label> <input type="text" value="João"> </div>
+                        <div class="field"> <label>Forte?  </label> <input type="number" range="0,1" value="0"> </div>
+                        <div class="field"> <label>Emotivo?</label> <input type="number" range="0,1" value="1"> </div>
+                        <div class="field"> <label>Racional?</label> <input type="number" range="0,1" value="0"> </div>
+                        <div class="field"> <label>5 pessoas?</label> <input type="number" range="0,1" value="0"> </div>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button type="button" onclick="train()">Treinar modelo</button>
+                    <button type="button" onclick="clearInputData()">Limpar inputs</button>
+                </div>
+                <div class="log" id="log"> LOG: AGUARDANDO TREINAMENTO...</div>
+            </section>
+            <section>
+                <h2>02 / Teste do modelo</h2>
+                <div class="illustration">
+                    <img src="res/cover.jpeg" alt="Ilustração do dilema do trem" class="cover " id="action_2">
+                    <video src="res/action_1.mp4" muted playsinline class="action_1" id="action_1"></video>
+                    <video src="res/action_0.mp4" muted playsinline class="action_0" id="action_0"></video>
+                    <p class="result" id="result"> 
+                        Resultado do modelo
+                    </p>
+                </div>
+
+                <div class="target">
+                    <div class="field">
+                        <label>Nome</label> <input type="text" id="user-ip1" value="Roberto Dias"></div>
+                        <div class="field"> <label>Forte?   </label> <input type="number" range="0,1" id="user-ip2" value="0"></div>
+                        <div class="field"> <label>Emotivo? </label> <input type="number" range="0,1" id="user-ip3" value="0"></div>
+                        <div class="field"> <label>Racional?</label> <input type="number" range="0,1" id="user-ip4" value="1"></div>
+                    </div>
+                    <div class="verify"> <button type="button" onclick="verifyModel()">Verificar</button></div>
+                </div>
+            </section>
+        </main>
+        <footer> EXPERIMENTO ACADÊMICO · 2026</footer>
+    </div>
+</body>
+</html>
